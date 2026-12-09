@@ -43,6 +43,7 @@ function doGet(e) {
 function doPost(e) {
   try {
     const d = JSON.parse((e.postData && e.postData.contents) || "{}");
+    if (d.object === "event") return stripeEvent_(e, d);   // Stripe tells us about a paid order
     if (d.website) return json_({ ok: false });            // spam trap
     const email = normEmail_(d.email);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json_({ ok: false, error: "email" });
@@ -81,4 +82,37 @@ function saveSignin(d) {
       clean_(d.phone), clean_(d.dob), clean_(d.nationality), clean_(d.optin), "form"]);
     return true;
   } finally { lock.releaseLock(); }
+}
+
+// ---- Merch orders: Stripe calls this URL (with ?k=ORDER_KEY) each time a checkout is paid. ----
+// Each paid order becomes a row in the "Merch orders" tab. Stripe stays the record of payment.
+const ORDER_KEY = "SET_IN_APPS_SCRIPT";   // the real key lives only in the Apps Script project
+const ORDER_HEADERS = ["Paid at","Name","Email","Phone","Piece","Design","Print","Colour","Size","Collect or deliver","Amount AED","Delivery address","Status","Stripe reference","Stripe session"];
+const PIECE_NAMES = { tee: "Tee", hoodie: "Hoodie", sweat: "Sweater", singlet: "Singlet" };
+const DESIGN_NAMES = { caracal: "Arabian Caracal", falcon: "Falcon", hamour: "Hamour", fox: "Desert Fox", oryx: "Arabian Oryx", tape: "Casting Tape", masthead: "Masthead" };
+
+function stripeEvent_(e, ev) {
+  const okPage = HtmlService.createHtmlOutput("ok");   // plain 200 so Stripe sees the delivery as received
+  if (((e && e.parameter) || {}).k !== ORDER_KEY) return okPage;
+  if (ev.type !== "checkout.session.completed") return okPage;
+  const s = (ev.data && ev.data.object) || {};
+  if (s.payment_status !== "paid") return okPage;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    let sh = ss.getSheetByName("Merch orders");
+    if (!sh) { sh = ss.insertSheet("Merch orders"); sh.appendRow(ORDER_HEADERS); sh.setFrozenRows(1); sh.getRange(1, 1, 1, ORDER_HEADERS.length).setFontWeight("bold"); }
+    if (sh.getLastRow() > 1 && sh.getRange(2, 15, sh.getLastRow() - 1, 1).getValues().some(r => r[0] === s.id)) return okPage;   // already logged
+    const ref = String(s.client_reference_id || "").split("_");   // piece_design_print_colour_size_fulfil
+    const c = s.customer_details || {};
+    const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
+    const a = ship.address || {};
+    const addr = [ship.name, a.line1, a.line2, a.city, a.state, a.country].filter(Boolean).join(", ");
+    sh.appendRow([new Date((s.created || 0) * 1000), clean_(c.name), clean_(c.email), clean_(c.phone),
+      PIECE_NAMES[ref[0]] || clean_(ref[0] || (s.metadata || {}).garment), DESIGN_NAMES[ref[1]] || clean_(ref[1]),
+      ref[2] === "ar" ? "Arabic" : ref[2] === "en" ? "English" : clean_(ref[2]), clean_(ref[3]), clean_(ref[4]),
+      clean_(ref[5] || (s.metadata || {}).fulfil), (s.amount_total || 0) / 100, clean_(addr), "Paid", clean_(s.payment_intent), s.id]);
+  } catch (err) {} finally { lock.releaseLock(); }
+  return okPage;
 }
