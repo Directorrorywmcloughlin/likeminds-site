@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in · Like Minds</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#262422">
+<link rel="icon" href="assets/logo-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+  :root { --film: #262422; --cream: #eeefd7; --muted: #a9a69c; --rule: #3a3834; --field: #1b1a18; --red: #d84b4b; --red-text: #e8706a; --black: #111110;
+    --display: "Inter Tight", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--film); color: var(--cream); font-family: var(--serif); font-size: 18px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+    padding: max(28px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+  main { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+  .logo { display: block; width: min(200px, 52vw); height: auto; }
+  p, h1, h2 { margin: 0; }
+  .label { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--red-text); margin-bottom: 12px; }
+  h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.045em; line-height: .94; font-size: clamp(44px, 13vw, 60px); text-wrap: balance; }
+  .stop { color: var(--red); }
+  .lede { margin-top: 14px; color: var(--muted); }
+  form, .stack { display: flex; flex-direction: column; gap: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin: 0 0 6px; }
+  .dobrow { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 12px; }
+  .dobrow input { text-align: center; letter-spacing: .08em; }
+  label, legend { font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  input { width: 100%; font-family: var(--display); font-size: 18px; color: var(--cream); background: var(--field); border: 1.5px solid var(--rule); border-radius: 0; padding: 14px; min-height: 54px; -webkit-appearance: none; appearance: none; }
+  input::placeholder { color: #6b6861; }
+  input:focus { outline: none; border-color: var(--cream); }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-family: var(--serif); font-size: 16px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); cursor: pointer; }
+  .check input { width: 22px; height: 22px; min-height: 0; padding: 0; flex: none; margin-top: 1px; border-color: var(--muted); display: grid; place-content: center; }
+  .check input:checked { background: var(--red); border-color: var(--red); }
+  .check input:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--black); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  button.go { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.01em; color: var(--black); background: var(--red); border: 0; border-radius: 0; padding: 16px 20px; min-height: 60px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  button.go[disabled] { opacity: .6; cursor: wait; }
+  button.go:focus-visible, .link:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .link { background: none; border: 0; padding: 8px 0; color: var(--muted); font-family: var(--display); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; align-self: flex-start; }
+  .or { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  #gwrap { min-height: 44px; display: flex; }
+  .err { font-family: var(--display); font-size: 14px; color: var(--red-text); min-height: 1.2em; }
+  .done { border-top: 6px solid var(--red); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .done p { color: var(--muted); }
+  footer { font-family: var(--display); font-size: 12px; color: #7d7a72; line-height: 1.6; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 360px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="assets/logo-light-uae.png" alt="Like Minds, UAE's creative community" width="900" height="609">
+
+  <!-- Step 1: who are you -->
+  <section id="start" class="stack">
+    <div>
+      <p class="label" id="eventLine">Doors are open</p>
+      <h1>Sign in<span class="stop">.</span></h1>
+      <p class="lede">Been before? One tap and you're in. First time? It takes twenty seconds.</p>
+    </div>
+    <div id="gblock" class="stack" hidden>
+      <div id="gwrap"></div>
+      <div class="or">or</div>
+    </div>
+    <form id="emailForm" novalidate>
+      <div class="f"><label for="email0">Your email</label>
+        <input id="email0" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></div>
+      <p class="err" id="err0" role="alert"></p>
+      <button class="go" id="go0" type="submit"><span>Continue</span><span aria-hidden="true">&rarr;</span></button>
+    </form>
+  </section>
+
+  <!-- Step 2: first-timers only -->
+  <section id="details" class="stack" hidden>
+    <div>
+      <p class="label">First time here</p>
+      <h1>Your details<span class="stop">.</span></h1>
+      <p class="lede">Once only. Next time it's one tap.</p>
+    </div>
+    <form id="form" novalidate autocomplete="on">
+      <div class="row">
+        <div class="f"><label for="first">First name</label><input id="first" autocomplete="given-name" autocapitalize="words" required></div>
+        <div class="f"><label for="last">Last name</label><input id="last" autocomplete="family-name" autocapitalize="words" required></div>
+      </div>
+      <div class="f"><label for="email">Email</label><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required></div>
+      <div class="f"><label for="phone">Phone</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+971" required></div>
+      <fieldset class="f">
+        <legend>Date of birth</legend>
+        <div class="dobrow">
+          <input id="dobD" aria-label="Day" placeholder="DD" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="bday-day" required>
+          <input id="dobM" aria-label="Month" placeholder="MM" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="bday-month" required>
+          <input id="dobY" aria-label="Year" placeholder="YYYY" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="bday-year" required>
+        </div>
+      </fieldset>
+      <div class="f"><label for="nationality">Nationality</label><input id="nationality" list="nats" autocomplete="off" autocapitalize="words" required></div>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check" for="optin"><input id="optin" type="checkbox" checked><span>Send me the next lineup. No spam, just the scene.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" id="go" type="submit"><span>I'm in</span><span aria-hidden="true">&rarr;</span></button>
+      <button class="link" id="back" type="button">Use a different email</button>
+    </form>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="done" id="done" hidden aria-live="polite">
+    <h2 id="doneTitle">You're in<span class="stop">.</span></h2>
+    <p id="doneCopy">Thanks for coming. Taking you to the merch.</p>
+    <a class="link" href="/shop.html?door=1" id="shopLink">Go to the merch now</a>
+  </section>
+
+  <footer>Like Minds Global FZ-LLC. Your details are used to run Like Minds events and, if you tick the box, to tell you about the next one. We never sell them.</footer>
+</main>
+
+<datalist id="nats"><option value="Afghan"><option value="Albanian"><option value="Algerian"><option value="American"><option value="Angolan"><option value="Argentine"><option value="Armenian"><option value="Australian"><option value="Austrian"><option value="Azerbaijani"><option value="Bahraini"><option value="Bangladeshi"><option value="Belarusian"><option value="Belgian"><option value="Bhutanese"><option value="Bolivian"><option value="Bosnian"><option value="Brazilian"><option value="British"><option value="Bulgarian"><option value="Burmese"><option value="Cambodian"><option value="Cameroonian"><option value="Canadian"><option value="Chilean"><option value="Chinese"><option value="Colombian"><option value="Congolese"><option value="Croatian"><option value="Cuban"><option value="Cypriot"><option value="Czech"><option value="Danish"><option value="Dutch"><option value="Ecuadorian"><option value="Egyptian"><option value="Emirati"><option value="Eritrean"><option value="Estonian"><option value="Ethiopian"><option value="Filipino"><option value="Finnish"><option value="French"><option value="Georgian"><option value="German"><option value="Ghanaian"><option value="Greek"><option value="Hungarian"><option value="Icelandic"><option value="Indian"><option value="Indonesian"><option value="Iranian"><option value="Iraqi"><option value="Irish"><option value="Italian"><option value="Ivorian"><option value="Jamaican"><option value="Japanese"><option value="Jordanian"><option value="Kazakh"><option value="Kenyan"><option value="Korean"><option value="Kuwaiti"><option value="Kyrgyz"><option value="Latvian"><option value="Lebanese"><option value="Libyan"><option value="Lithuanian"><option value="Malaysian"><option value="Maldivian"><option value="Maltese"><option value="Mauritian"><option value="Mexican"><option value="Moldovan"><option value="Mongolian"><option value="Moroccan"><option value="Nepali"><option value="New Zealander"><option value="Nigerian"><option value="Norwegian"><option value="Omani"><option value="Pakistani"><option value="Palestinian"><option value="Peruvian"><option value="Polish"><option value="Portuguese"><option value="Qatari"><option value="Romanian"><option value="Russian"><option value="Rwandan"><option value="Saudi"><option value="Scottish"><option value="Senegalese"><option value="Serbian"><option value="Singaporean"><option value="Slovak"><option value="Slovenian"><option value="Somali"><option value="South African"><option value="Spanish"><option value="Sri Lankan"><option value="Sudanese"><option value="Swedish"><option value="Swiss"><option value="Syrian"><option value="Taiwanese"><option value="Tajik"><option value="Tanzanian"><option value="Thai"><option value="Tunisian"><option value="Turkish"><option value="Ugandan"><option value="Ukrainian"><option value="Uruguayan"><option value="Uzbek"><option value="Venezuelan"><option value="Vietnamese"><option value="Welsh"><option value="Yemeni"><option value="Zambian"><option value="Zimbabwean"></datalist>
+
+<script>
+(() => {
+  const API = "https://script.google.com/macros/s/AKfycbyYuQySn4v0XfWaRfQEAXQjap2Q_eW5RF8P8o9cZPx0U4SLPCceJJ47F-ChBV5i0vzcng/exec";
+  const GOOGLE_CLIENT_ID = "";   // set once the Google sign-in client exists
+  const qs = new URLSearchParams(location.search);
+  const EVENT = (qs.get("event") || "Like Minds December").slice(0, 80);
+  const NEXT = "/shop.html?door=1";
+  const KEY = "lm-door";
+  const $ = id => document.getElementById(id);
+  $("eventLine").textContent = "Doors are open · " + EVENT;
+
+  let via = "email";
+  const show = id => { for (const s of ["start", "details", "done"]) $(s).hidden = s !== id; scrollTo(0, 0); };
+
+  async function lookup(email) {
+    const r = await fetch(API + "?action=lookup&email=" + encodeURIComponent(email), { redirect: "follow" });
+    return r.json();
+  }
+  async function post(data) {
+    const body = JSON.stringify(Object.assign({ action: "signin", event: EVENT, via }, data));
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, redirect: "follow" });
+      return await r.json();
+    } catch (e) {
+      // some browsers block reading the reply; send blind so the sign-in still lands
+      await fetch(API, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      return { ok: true, first: data.first || "" };
+    }
+  }
+  function finish(first, email, returning) {
+    try { localStorage.setItem(KEY, JSON.stringify({ email, first })); } catch (e) {}
+    $("doneTitle").firstChild.textContent = (returning ? "Welcome back" : "You're in") + (first ? ", " + first : "");
+    $("shopLink").href = NEXT + (first ? "&name=" + encodeURIComponent(first) : "");
+    show("done");
+    setTimeout(() => { location.href = $("shopLink").href; }, 1800);
+  }
+
+  // Step 1: by email (typed, or from Google)
+  async function identify(email, profile) {
+    email = String(email || "").trim().toLowerCase();
+    const err = $("err0"), go = $("go0");
+    err.textContent = "";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Check your email."; $("email0").focus(); return; }
+    go.disabled = true; go.firstElementChild.textContent = "Checking…";
+    try {
+      let known = false;
+      try { const l = await lookup(email); known = !!(l && l.known); } catch (e) {}
+      if (known) {
+        const r = await post({ email });
+        if (r && r.ok) return finish(r.first, email, true);
+      }
+      // first time: ask for the rest
+      $("email").value = email;
+      if (profile) { $("first").value = profile.given_name || ""; $("last").value = profile.family_name || ""; }
+      show("details");
+      ($("first").value ? $("phone") : $("first")).focus();
+    } finally { go.disabled = false; go.firstElementChild.textContent = "Continue"; }
+  }
+  $("emailForm").addEventListener("submit", e => { e.preventDefault(); via = "email"; identify($("email0").value); });
+  $("back").addEventListener("click", () => show("start"));
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.email) $("email0").value = s.email; } catch (e) {}
+
+  // Date of birth: digits only, jump to the next box when full
+  [["dobD", "dobM", 2], ["dobM", "dobY", 2], ["dobY", null, 4]].forEach(([a, b, n]) => $(a).addEventListener("input", e => {
+    $(a).value = $(a).value.replace(/\D/g, "").slice(0, n);
+    if (b && $(a).value.length === n && e.inputType !== "deleteContentBackward") $(b).focus();
+  }));
+
+  // Step 2: full details
+  $("form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const form = $("form"), err = $("err"), go = $("go");
+    err.textContent = "";
+    const bad = [...form.querySelectorAll("input[required]")].find(i => !i.value.trim() || !i.checkValidity());
+    if (bad) { const nm = bad.labels && bad.labels[0] ? bad.labels[0].textContent : "date of birth"; err.textContent = "Check " + nm.toLowerCase() + "."; bad.focus(); return; }
+    const dd = +$("dobD").value, mm = +$("dobM").value, yy = +$("dobY").value, dt = new Date(Date.UTC(yy, mm - 1, dd));
+    if (!(yy >= 1900 && yy <= new Date().getFullYear() - 10 && dt.getUTCMonth() === mm - 1 && dt.getUTCDate() === dd)) { err.textContent = "Check date of birth. Use DD MM YYYY."; $("dobD").focus(); return; }
+    const data = {
+      first: $("first").value.trim(), last: $("last").value.trim(), email: $("email").value.trim().toLowerCase(), phone: $("phone").value.trim(),
+      dob: yy + "-" + String(mm).padStart(2, "0") + "-" + String(dd).padStart(2, "0"), nationality: $("nationality").value.trim(),
+      optin: $("optin").checked ? "yes" : "no", website: $("website").value
+    };
+    go.disabled = true; go.firstElementChild.textContent = "Signing in…";
+    try {
+      const r = await post(data);
+      if (r && r.ok) return finish(data.first, data.email, false);
+      err.textContent = "That didn't go through. Try again or find the door team.";
+    } catch (e) { err.textContent = "That didn't go through. Try again or find the door team."; }
+    finally { go.disabled = false; go.firstElementChild.textContent = "I'm in"; }
+  });
+
+  // Google sign-in (only shown once a client ID is set)
+  if (GOOGLE_CLIENT_ID) {
+    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    s.onload = () => {
+      google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: res => {
+        try {
+          const p = JSON.parse(decodeURIComponent(escape(atob(res.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")))));
+          via = "google"; identify(p.email, p);
+        } catch (e) { $("err0").textContent = "Google sign-in didn't work. Use your email below."; }
+      } });
+      google.accounts.id.renderButton($("gwrap"), { theme: "filled_black", size: "large", shape: "rectangular", text: "continue_with", logo_alignment: "left", width: Math.min(400, $("start").offsetWidth) });
+      $("gblock").hidden = false;
+    };
+    document.head.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>

@@ -45,8 +45,8 @@
   .btn.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
   .btn[aria-disabled="true"] { background: transparent; color: var(--muted); border: 1px solid currentColor; pointer-events: none; }
   :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-  #joined { background: var(--cream); color: var(--ink); font-size: 17px; }
-  #joined .wrap { padding-block: 14px; }
+  #joined, #door { background: var(--cream); color: var(--ink); font-size: 17px; }
+  #joined .wrap, #door .wrap { padding-block: 14px; }
 
   /* cover */
   .cover { display: grid; grid-template-columns: 1fr 1fr; min-height: min(86vh, 860px); }
@@ -195,6 +195,7 @@
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="/" aria-label="Like Minds home"><img src="assets/logo-uae.png" alt="Like Minds, UAE's creative community"></a><nav class="chap" id="chap" aria-label="Designs"></nav><a class="btn sm" href="#get">Get yours</a></div></div>
+<div id="door" hidden><div class="wrap"><b id="doorName">You're in.</b> Thanks for coming tonight. The founding member merch is below.</div></div>
 <div id="joined" hidden><div class="wrap"><b>Application received.</b> We'll look at your work and write to you. While you wait, the OG run is open.</div></div>
 
 <main>
@@ -267,6 +268,7 @@
 <script>
 (() => {
   if (new URLSearchParams(location.search).has("joined")) document.getElementById("joined").hidden = false;
+  { const q = new URLSearchParams(location.search); if (q.has("door")) { const n = (q.get("name") || "").slice(0, 40); if (n) document.getElementById("doorName").textContent = "You're in, " + n + "."; document.getElementById("door").hidden = false; } }
   // Stripe payment links. An empty link shows "Opens soon".
   // Flip NEW_LIVE to true once Stripe checkout lists Casting Tape and Masthead, and restore the singlet link: https://buy.stripe.com/eVq6oA52z1YQ8mI31AcfK01
   const NEW_LIVE = false;
