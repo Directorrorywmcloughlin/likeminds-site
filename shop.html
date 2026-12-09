@@ -272,8 +272,9 @@
   // Stripe payment links. An empty link shows "Opens soon".
   // Flip NEW_LIVE to true once Stripe checkout lists Casting Tape and Masthead, and restore the singlet link: https://buy.stripe.com/eVq6oA52z1YQ8mI31AcfK01
   const NEW_LIVE = false;
-  const PAY = { tee: "https://buy.stripe.com/00w3co3Yv1YQ46s7hQcfK00", singlet: "", hoodie: "https://buy.stripe.com/7sYfZa8eL0UMcCYeKicfK02", sweat: "" };
-  const G = { tee: ["OG Tee", 250], singlet: ["OG Singlet", 200], hoodie: ["OG Hoodie", 350], sweat: ["OG Sweater", 350] };
+  // Old links charged the November prices (tee 250: buy.stripe.com/00w3co3Yv1YQ46s7hQcfK00, hoodie 350: buy.stripe.com/7sYfZa8eL0UMcCYeKicfK02). Off until links at the new prices exist.
+  const PAY = { tee: "", singlet: "", hoodie: "", sweat: "" };
+  const G = { tee: ["OG Tee", 200], singlet: ["OG Singlet", 200], hoodie: ["OG Hoodie", 300], sweat: ["OG Sweater", 300] };
   const D = [
     { k: "caracal", nav: "Caracal", name: "Arabian Caracal", tag: ["Fiercely", "creative."], ar: ["جرأة", "الإبداع"], intro: "The mountain cat almost nobody sees.",
       a: ["THE ARABIAN CARACAL", "lives in the mountains of the UAE and almost nobody sees one. It hunts alone, mostly at night. From a standing start it can take a bird out of the air."],
