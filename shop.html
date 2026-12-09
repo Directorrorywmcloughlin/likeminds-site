@@ -272,8 +272,8 @@
   // Flip NEW_LIVE to true once Stripe checkout lists Casting Tape and Masthead, and restore the singlet link: https://buy.stripe.com/eVq6oA52z1YQ8mI31AcfK01
   const NEW_LIVE = true;
   // Old links charged the November prices (tee 250: buy.stripe.com/00w3co3Yv1YQ46s7hQcfK00, hoodie 350: buy.stripe.com/7sYfZa8eL0UMcCYeKicfK02). Off until links at the new prices exist.
-  const PAY = { tee: "piece", singlet: "", hoodie: "piece", sweat: "piece" };   // "piece" = sold on the design's own page (piece.html)
-  const G = { tee: ["OG Tee", 200], singlet: ["OG Singlet", 200], hoodie: ["OG Hoodie", 300], sweat: ["OG Sweater", 300] };
+  const PAY = { tee: "piece", singlet: "piece", hoodie: "piece", sweat: "piece" };   // "piece" = sold on the design's own page (piece.html)
+  const G = { tee: ["OG Tee", 200], singlet: ["OG Singlet", 150], hoodie: ["OG Hoodie", 300], sweat: ["OG Sweater", 300] };
   const D = [
     { k: "caracal", nav: "Caracal", name: "Arabian Caracal", tag: ["Fiercely", "creative."], ar: ["جرأة", "الإبداع"], intro: "The mountain cat almost nobody sees.",
       a: ["THE ARABIAN CARACAL", "lives in the mountains of the UAE and almost nobody sees one. It hunts alone, mostly at night. From a standing start it can take a bird out of the air."],
@@ -363,7 +363,7 @@
       <p class="label t">${t.tag}</p>
       <h3>${G[t.k][0]}<span class="stop">.</span><span class="sub">${t.sub}</span></h3>
       <dl class="opts"><div><dt>Colour</dt><dd>${t.colours}</dd></div>${t.fit ? `<div><dt>Fit</dt><dd>${t.fit}</dd></div>` : ""}<div><dt>Size</dt><dd>S to XL</dd></div></dl>
-      <div class="pay"><span class="price"><small>AED</small>${G[t.k][1]}</span>${PAY[t.k] ? `<a class="btn" href="${t.k === "sweat" ? "piece.html?d=masthead&g=sweat" : "#designs"}">${t.k === "sweat" ? "Pre-order" : "Choose a design"}</a>` : `<a class="btn" aria-disabled="true">Opens soon</a>`}</div>
+      <div class="pay"><span class="price"><small>AED</small>${G[t.k][1]}</span>${PAY[t.k] ? `<a class="btn" href="${t.k === "sweat" ? "piece.html?d=masthead&g=sweat" : t.k === "singlet" ? "piece.html?d=tape&g=singlet" : "#designs"}">${t.k === "sweat" || t.k === "singlet" ? "Pre-order" : "Choose a design"}</a>` : `<a class="btn" aria-disabled="true">Opens soon</a>`}</div>
     </article>`).join("");
 
   // Never strand a sentence's first word at the end of a line: bind it to the word after it.

@@ -66,11 +66,11 @@
       <fieldset id="fsGarment"><legend>Piece</legend><div class="seg" id="garment"></div></fieldset>
       <fieldset id="fsLang"><legend>Print</legend><div class="seg" id="lang"></div></fieldset>
       <fieldset id="fsColour"><legend>Colour</legend><div class="seg" id="colour"></div></fieldset>
-      <fieldset><legend>Size · oversized fit</legend><div class="seg" id="size"></div></fieldset>
+      <fieldset><legend id="sizeLegend">Size · oversized fit</legend><div class="seg" id="size"></div></fieldset>
       <fieldset><legend>Getting it</legend><div class="seg" id="fulfil"></div></fieldset>
       <p class="err" id="err" role="alert"></p>
       <button class="pay" id="pay" type="submit"><span id="payLabel">Pre-order</span><span aria-hidden="true">&rarr;</span></button>
-      <p class="fine">Pre-order, made to order. Oversized fit, cut big and boxy. You pay securely with Stripe by card, Apple Pay or Google Pay. Photographs are mock-ups, so print size and placement may vary slightly. <a href="terms.html">Pre-order terms and returns</a>.</p>
+      <p class="fine">Pre-order, made to order. Tees, hoodies and sweaters are an oversized fit, cut big and boxy. You pay securely with Stripe by card, Apple Pay or Google Pay. Photographs are mock-ups, so print size and placement may vary slightly. <a href="terms.html">Pre-order terms and returns</a>.</p>
     </form>
   </div>
 </main>
@@ -80,13 +80,15 @@
   const PAY = {
     tee:    { collect: "https://buy.stripe.com/00weV63Yv7ja0UgdGecfK04", deliver: "https://buy.stripe.com/eVq9AMfHd8ne46s9pYcfK05" },
     hoodie: { collect: "https://buy.stripe.com/bJe5kw8eL46Y46s31AcfK06", deliver: "https://buy.stripe.com/9B6dR2amTgTK6eA6dMcfK07" },
-    sweat:  { collect: "https://buy.stripe.com/5kQ14gdz5gTK8mI31AcfK08", deliver: "https://buy.stripe.com/14AeV666Davm6eA7hQcfK09" }
+    sweat:  { collect: "https://buy.stripe.com/5kQ14gdz5gTK8mI31AcfK08", deliver: "https://buy.stripe.com/14AeV666Davm6eA7hQcfK09" },
+    singlet: { collect: "https://buy.stripe.com/7sY00ceD946Y7iE59IcfK0a", deliver: "https://buy.stripe.com/cNi4gsdz56f65aw0TscfK0b" }
   };
   const OLD = {};   // the November links charged 250 and 350, so they are off
   const G = {
     tee:    { name: "Tee", price: 200, colours: ["black", "white"] },
     hoodie: { name: "Hoodie", price: 300, colours: ["black"] },
-    sweat:  { name: "Sweater", price: 300, colours: ["white", "black"] }
+    sweat:  { name: "Sweater", price: 300, colours: ["white", "black"] },
+    singlet: { name: "Singlet", price: 150, colours: ["black", "white"], cut: "Active cut, open sides" }
   };
   const D = {
     caracal:  { name: "Arabian Caracal", en: "Fiercely creative", ar: "إبداع لا يعرف الحدود", on: ["tee", "hoodie"] },
@@ -94,8 +96,8 @@
     hamour:   { name: "Hamour", en: "Feed the mind", ar: "ارتقِ بفكرك", on: ["tee", "hoodie"] },
     fox:      { name: "Desert Fox", en: "Crafty muse", ar: "أنامل مُبدعة", on: ["tee", "hoodie"] },
     oryx:     { name: "Arabian Oryx", en: "Steady hands", ar: "ثابت الخطى", on: ["tee", "hoodie"] },
-    tape:     { name: "Casting Tape", en: "Original cast & crew", on: ["tee", "hoodie"] },
-    masthead: { name: "Masthead", en: "Circa 2022. Been here since I've wanted to", on: ["tee", "hoodie", "sweat"] }
+    tape:     { name: "Casting Tape", en: "Original cast & crew", on: ["tee", "singlet", "hoodie"] },
+    masthead: { name: "Masthead", en: "Circa 2022. Been here since I've wanted to", on: ["tee", "singlet", "hoodie", "sweat"] }
   };
   const $ = id => document.getElementById(id);
   const q = new URLSearchParams(location.search);
@@ -129,6 +131,7 @@
     img.src = `assets/og/p/${k}-${lang}-${colour}.jpg`;
     img.alt = `${d.name} design, ${lang === "ar" ? "Arabic" : "English"} print on ${colour}`;
     $("artBox").classList.toggle("white", colour === "white");
+    $("sizeLegend").textContent = "Size · " + (G[g].cut || "oversized fit").toLowerCase();
     $("motto").innerHTML = lang === "ar" && d.ar ? `<span lang="ar" dir="rtl">${d.ar}</span>` : d.en + ".";
     const total = G[g].price + (val("fulfil") === "deliver" ? 25 : 0);
     const link = (PAY[g] && PAY[g][val("fulfil")]) || OLD[g] || "";
