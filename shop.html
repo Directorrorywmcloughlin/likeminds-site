@@ -250,15 +250,14 @@
 
   <section class="get grain" id="get" aria-labelledby="get-h">
     <div class="wrap">
-      <div class="ghead rv"><div><p class="label">The pre-order</p><h2 id="get-h">get<br>yours<span class="stop">.</span></h2></div><p class="lead">Pick a piece. You choose your design, language, colour and size at checkout. Made to order, one run&nbsp;only.</p></div>
+      <div class="ghead rv"><div><p class="label">The pre-order</p><h2 id="get-h">get<br>yours<span class="stop">.</span></h2></div><p class="lead">Pick a design, then your piece, language, colour and size. Made to order, one run&nbsp;only.</p></div>
       <div class="items rv" id="items"></div>
       <div class="facts rv">
-        <p><b>Pre-order only.</b> Nothing is printed until the run closes.</p>
-        <p><b>Pay now, wear later.</b> We email your delivery date once production is booked.</p>
+        <p><b>Pre-order only.</b> Every piece is made to order.</p>
+        <p><b>Pay now, wear later.</b> We email you when your piece is ready.</p>
         <p><b>Pick up or delivery.</b> Collect free at a <span class="brand">Like Minds</span> night, or UAE delivery for AED&nbsp;25.</p>
-        <p><b>Run closes Wednesday 25&nbsp;November.</b> After that, this artwork isn't made again.</p>
       </div>
-      <p class="fine">Fitted runs true to size, oversized is cut big and boxy. The photographs here are mock-ups, so print size and placement may vary slightly on the finished piece. Full details in the <a href="terms.html">pre-order terms</a>. Questions? <a href="mailto:hello@likeminds.ae">hello@likeminds.ae</a></p>
+      <p class="fine">Oversized fit, cut big and boxy. The photographs here are mock-ups, so print size and placement may vary slightly on the finished piece. Full details in the <a href="terms.html">pre-order terms</a>. Questions? <a href="mailto:hello@likeminds.ae">hello@likeminds.ae</a></p>
     </div>
   </section>
 </main>
@@ -271,9 +270,9 @@
   { const q = new URLSearchParams(location.search); if (q.has("door")) { const n = (q.get("name") || "").slice(0, 40); if (n) document.getElementById("doorName").textContent = "You're in, " + n + "."; document.getElementById("door").hidden = false; } }
   // Stripe payment links. An empty link shows "Opens soon".
   // Flip NEW_LIVE to true once Stripe checkout lists Casting Tape and Masthead, and restore the singlet link: https://buy.stripe.com/eVq6oA52z1YQ8mI31AcfK01
-  const NEW_LIVE = false;
+  const NEW_LIVE = true;
   // Old links charged the November prices (tee 250: buy.stripe.com/00w3co3Yv1YQ46s7hQcfK00, hoodie 350: buy.stripe.com/7sYfZa8eL0UMcCYeKicfK02). Off until links at the new prices exist.
-  const PAY = { tee: "", singlet: "", hoodie: "", sweat: "" };
+  const PAY = { tee: "piece", singlet: "", hoodie: "piece", sweat: "piece" };   // "piece" = sold on the design's own page (piece.html)
   const G = { tee: ["OG Tee", 200], singlet: ["OG Singlet", 200], hoodie: ["OG Hoodie", 300], sweat: ["OG Sweater", 300] };
   const D = [
     { k: "caracal", nav: "Caracal", name: "Arabian Caracal", tag: ["Fiercely", "creative."], ar: ["جرأة", "الإبداع"], intro: "The mountain cat almost nobody sees.",
@@ -341,7 +340,7 @@
           <div class="lang"${d.one ? "" : ` role="group" aria-label="${d.name} print language"`}>${d.one ? `<p>English print</p>` : `<button type="button" aria-pressed="true" data-l="EN">English</button><button type="button" aria-pressed="false" data-l="AR">عربي</button>`}</div></div>
         <div class="shots">${d.shots.slice(1).map(s => `<img src="${LB(s)}" alt="${d.name} design, worn" loading="lazy">`).join("")}</div>
       </div>`}
-      <div class="buy rv"><h3>${d.name}<span class="stop">.</span></h3><div class="row">${(d.on || ["tee", "hoodie"]).map(g => `<a ${live(d, g) ? `href="${PAY[g]}" rel="noopener"` : `class="soon"`}>${G[g][0]} <span>${live(d, g) ? "AED " + G[g][1] : "Opens soon"}</span></a>`).join("")}</div></div>
+      <div class="buy rv"><h3>${d.name}<span class="stop">.</span></h3><div class="row">${(d.on || ["tee", "hoodie"]).map(g => `<a ${live(d, g) ? `href="piece.html?d=${d.k}&g=${g}"` : `class="soon"`}>${G[g][0]} <span>${live(d, g) ? "AED " + G[g][1] : "Opens soon"}</span></a>`).join("")}</div></div>
     </div>
   </section>`).join("");
 
@@ -353,7 +352,7 @@
   });
 
   const ITEMS = [
-    { k: "tee", img: "falcon-f", pos: "50% 30%", tag: NEW_LIVE ? "Any of the seven designs" : "Five animals now. Two more soon", sub: "Heavyweight cotton.", colours: "Black or white", fit: "Fitted or oversized" },
+    { k: "tee", img: "falcon-f", pos: "50% 30%", tag: NEW_LIVE ? "Any of the seven designs" : "Five animals now. Two more soon", sub: "Heavyweight cotton.", colours: "Black or white", fit: "Oversized" },
     { k: "hoodie", img: "falcon-e", pos: "42% 50%", tag: NEW_LIVE ? "Any of the seven designs" : "Five animals now. Two more soon", sub: "Heavyweight fleece.", colours: "Black" },
     { k: "singlet", img: "masthead-skater", tag: "Casting Tape or Masthead", sub: "For the Dubai summer.", colours: "Black or white" },
     { k: "sweat", img: "masthead-sweater", tag: "Masthead", sub: "Heavyweight crew neck.", colours: "Black or white" }
@@ -363,8 +362,8 @@
       <div class="art"><img src="${LB(t.img)}" style="object-position:${t.pos || "50% 50%"}" alt="${G[t.k][0]}, worn" loading="lazy"></div>
       <p class="label t">${t.tag}</p>
       <h3>${G[t.k][0]}<span class="stop">.</span><span class="sub">${t.sub}</span></h3>
-      <dl class="opts"><div><dt>Colour</dt><dd>${t.colours}</dd></div>${t.fit ? `<div><dt>Fit</dt><dd>${t.fit}</dd></div>` : ""}<div><dt>Size</dt><dd>S to XXL</dd></div></dl>
-      <div class="pay"><span class="price"><small>AED</small>${G[t.k][1]}</span>${PAY[t.k] ? `<a class="btn" href="${PAY[t.k]}" rel="noopener">Pre-order</a>` : `<a class="btn" aria-disabled="true">Opens soon</a>`}</div>
+      <dl class="opts"><div><dt>Colour</dt><dd>${t.colours}</dd></div>${t.fit ? `<div><dt>Fit</dt><dd>${t.fit}</dd></div>` : ""}<div><dt>Size</dt><dd>S to XL</dd></div></dl>
+      <div class="pay"><span class="price"><small>AED</small>${G[t.k][1]}</span>${PAY[t.k] ? `<a class="btn" href="${t.k === "sweat" ? "piece.html?d=masthead&g=sweat" : "#designs"}">${t.k === "sweat" ? "Pre-order" : "Choose a design"}</a>` : `<a class="btn" aria-disabled="true">Opens soon</a>`}</div>
     </article>`).join("");
 
   // Never strand a sentence's first word at the end of a line: bind it to the word after it.

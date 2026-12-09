@@ -78,9 +78,9 @@
 (() => {
   // Stripe payment links, one per garment and delivery choice. Empty = falls back to OLD, else "Opens soon".
   const PAY = {
-    tee:    { collect: "", deliver: "" },
-    hoodie: { collect: "", deliver: "" },
-    sweat:  { collect: "", deliver: "" }
+    tee:    { collect: "https://buy.stripe.com/00weV63Yv7ja0UgdGecfK04", deliver: "https://buy.stripe.com/eVq9AMfHd8ne46s9pYcfK05" },
+    hoodie: { collect: "https://buy.stripe.com/bJe5kw8eL46Y46s31AcfK06", deliver: "https://buy.stripe.com/9B6dR2amTgTK6eA6dMcfK07" },
+    sweat:  { collect: "https://buy.stripe.com/5kQ14gdz5gTK8mI31AcfK08", deliver: "https://buy.stripe.com/14AeV666Davm6eA7hQcfK09" }
   };
   const OLD = {};   // the November links charged 250 and 350, so they are off
   const G = {
@@ -110,7 +110,7 @@
   };
   const val = name => { const i = document.querySelector(`input[name="${name}"]:checked`); return i ? i.value : ""; };
 
-  seg("garment", "garment", d.on.map(g => [g, G[g].name, "AED " + G[g].price]), d.on[0]);
+  seg("garment", "garment", d.on.map(g => [g, G[g].name, "AED " + G[g].price]), d.on.includes(q.get("g")) ? q.get("g") : d.on[0]);
   $("fsGarment").hidden = d.on.length < 2;
   if (d.ar) seg("lang", "lang", [["en", "English"], ["ar", "العربية", "", "ar"]], "en"); else $("fsLang").hidden = true;
   seg("size", "size", ["S", "M", "L", "XL"].map(s => [s, s]), "");
