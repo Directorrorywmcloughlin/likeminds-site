@@ -109,7 +109,7 @@ body.voted .wrap{padding-bottom:40px}
     {t:'In Their Own World',m:'The Monks',v:'In Their Own World (The Monks)',p:'The%20Monks%20-%20Poster%20-%20file%201%20-%20(efc86).jpg'},
     {t:'Left Unsaid',m:'teamRSN8',v:'Left Unsaid (teamRSN8)',p:'teamRSN8%20-%20Poster%20-%20file%201%20-%20(8ed3d).jpg'},
     {t:'Loco',m:'Golden Chicken Picture Department',v:'Loco (Golden Chicken Picture Department)',p:'GOLDEN%20CHICKEN%20Picture%20Department%20-%20Poster%20-%20file%201%20-%20(5d62b).jpg'},
-    {t:'Meow',m:'Team Turoos',v:'Meow (Team Turoos)',p:''},
+    {t:'Meow',m:'Team Turoos',v:'Meow (Team Turoos)',p:'../assets/vote/meow.jpg'},
     {t:'Reaching Mike Kanoo',m:'House of D3vi',v:'Reaching Mike Kanoo (House of D3vi)',p:'House%20of%20D3vi%20-%20Poster%20-%20file%201%20-%20(82dff).jpg'},
     {t:"Teacher's Pet",m:'Take 48',v:"Teacher's Pet (Take 48)",p:'Take%2048%20-%20Poster%20-%20file%201%20-%20(16409).jpg'},
     {t:'The Mugging',m:'Fifty Fils Production',v:'The Mugging (Fifty Fils Production)',p:'Fifty%20Fils%20Production%20-%20Poster%20-%20file%201%20-%20(d627a).jpg'},
@@ -130,7 +130,7 @@ body.voted .wrap{padding-bottom:40px}
     var box=el('div','poster');
     var badge=el('span','badge');
     if(f.p){var im=new Image();im.alt=f.t+' poster';im.loading=i<4?'eager':'lazy';im.decoding='async';
-      im.onerror=function(){placeholder(box,f.t);box.appendChild(badge);};im.src=P+f.p;box.appendChild(im);}
+      im.onerror=function(){placeholder(box,f.t);box.appendChild(badge);};im.src=f.p.indexOf('../')===0?f.p:P+f.p;box.appendChild(im);}
     else placeholder(box,f.t);
     box.appendChild(badge);
     var sel=el('select','rank');sel.setAttribute('aria-label','Rank for '+f.t);
