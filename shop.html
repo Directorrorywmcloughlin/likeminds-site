@@ -9,11 +9,11 @@
 <meta name="theme-color" content="#262422">
 <link rel="icon" href="assets/logo-small.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Kufi+Arabic:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans+Arabic:wght@600;700&display=swap">
 <style>
   @font-face { font-family: "New Spirit"; src: url("assets/NewSpirit-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
   :root { --film: #262422; --paper: #eceae4; --ink: #111110; --cream: #eeefd7; --muted: #a9a69c; --muted-ink: #6b6861; --rule: #3a3834; --rule-ink: #cfccc3; --red: #d84b4b; --red-text: #e8706a; --maroon: #6b1d14; --blue: #0e1b28; --steel: #9db0c2; --black: #111110;
-    --display: "Inter Tight", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif; --ar: "Noto Kufi Arabic", "Inter Tight", sans-serif; }
+    --display: "Inter Tight", system-ui, sans-serif; --serif: "Newsreader", Georgia, serif; --ar: "IBM Plex Sans Arabic", "Inter Tight", sans-serif; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
   body { margin: 0; background: var(--film); color: var(--cream); font-family: var(--serif); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -103,7 +103,7 @@
   .shead { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: end; }
   .tag { color: var(--red); }
   .tagline { font-size: clamp(56px, 8.4vw, 124px); color: var(--red); margin-top: 18px; }
-  .arline { font-family: var(--ar); font-weight: 700; font-size: clamp(56px, 8.4vw, 124px); line-height: 1.2; color: var(--red); direction: rtl; text-align: right; }
+  .arline { font-family: var(--ar); font-weight: 600; font-size: clamp(56px, 8.4vw, 124px); line-height: 1.2; color: var(--red); direction: rtl; text-align: right; }
   .intro { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.02em; line-height: 1.15; margin-top: 40px; max-width: 24ch; text-wrap: balance; }
   .sbody { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--rule-ink); }
   .sbody .bio { font-size: 19px; line-height: 1.5; text-wrap: pretty; }
