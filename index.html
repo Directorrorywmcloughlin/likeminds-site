@@ -250,40 +250,9 @@
   .foot a { display: inline-block; padding-block: 10px; }
   .actions { justify-content: flex-start; }
   @media (max-width: 700px) { .tag2 { font-size: calc(var(--u) * 4.2) !important; max-width: 92%; } }
-  /* 48 Hour Film Project Dubai crew-finder strip (48hr Dubai look: ink on cream, Archivo) */
-  .hfp { padding-top: 72px; }
-  .hfp a.card { display: grid; grid-template-columns: auto 1fr auto; gap: 24px 40px; align-items: center; background: var(--cream); color: #111110; text-decoration: none; padding: 28px 32px; }
-  .hfp img { width: 150px; height: auto; display: block; }
-  .hfp .k { font-family: "Archivo", var(--display); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 8px; color: #5a564d; }
-  .hfp .h { font-family: "Archivo", var(--display); font-size: clamp(24px, 3vw, 34px); font-weight: 800; line-height: 1.05; margin: 0 0 8px; }
-  .hfp .t { margin: 0; font-size: 17px; max-width: 44ch; }
-  .hfp .go { font-family: "Archivo", var(--display); font-size: 15px; font-weight: 700; padding: 16px 24px; background: #111110; color: var(--cream); white-space: nowrap; }
-  .hfp a.card:hover .go { background: var(--red); color: #111110; }
-  .hfp a.card:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  @media (max-width: 760px) { .hfp a.card { grid-template-columns: 1fr; padding: 24px; } .hfp img { width: 120px; } .hfp .go { justify-self: start; } }
-  .topbar { --k: 3; display: flex; align-items: center; justify-content: center; gap: calc(var(--k) * 8px) calc(var(--k) * 20px); flex-wrap: wrap; background: var(--cream); color: #111110; text-decoration: none; padding: calc(var(--k) * 10px) 16px; font-family: "Archivo", var(--display); font-size: calc(var(--k) * 14px); line-height: 1.1; font-weight: 700; position: relative; z-index: 5; }
-  .topbar img { height: calc(var(--k) * 30px); width: auto; display: block; }
-  .topbar .go { border-bottom: calc(var(--k) * 2px) solid #111110; white-space: nowrap; }
-  .topbar:hover .go { color: var(--red-text); border-color: var(--red); }
-  .topbar:focus-visible { outline: 3px solid #111110; outline-offset: -3px; }
-  @media (max-width: 1100px) { .topbar { --k: 2; } }
-  @media (max-width: 560px) {
-    .topbar { --k: 1.5; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-items: center; column-gap: 18px; row-gap: 4px; padding: 12px 16px; font-size: 19px; text-align: left; }
-    .topbar img { grid-row: 1 / 3; height: 52px; }
-    .topbar .d { display: none; }
-    .topbar .q { grid-column: 2; font-size: 15px; font-weight: 600; align-self: end; }
-    .topbar .go { grid-column: 2; justify-self: start; align-self: start; border-bottom-width: 2px; }
-  }
 </style>
 </head>
 <body>
-<a class="topbar" href="/48hrproject" aria-label="48 Hour Film Project Dubai: still need a team? Find your crew">
-  <img src="assets/logo-48hfp.png" alt="">
-  <span class="d">Dubai · 27–29 Nov</span>
-  <span class="q">Still need a team?</span>
-  <span class="go">Find your crew →</span>
-</a>
-
 <section class="film" id="film" aria-label="Like Minds. Coming soon.">
   <div class="stage" id="stage">
 
@@ -343,19 +312,6 @@
 </div>
 
 <div class="after">
-  <section class="hfp" aria-label="48 Hour Film Project Dubai">
-    <div class="wrap">
-      <a class="card" href="/48hrproject">
-        <img src="assets/logo-48hfp.png" alt="48 Hour Film Project">
-        <div>
-          <p class="k">48 Hour Film Project Dubai · <span style="white-space:nowrap">27–29 Nov</span></p>
-          <p class="h">Still need a team?</p>
-          <p class="t">Build your crew profile, find the people you're missing, then register your team.</p>
-        </div>
-        <span class="go">Find your crew →</span>
-      </a>
-    </div>
-  </section>
   <section class="join" id="join">
     <div class="wrap">
       <div>
@@ -683,16 +639,5 @@
 })();
 </script>
 
-<script>
-/* Keep the "Scroll down" prompt on screen while the 48hr banner pushes the stage down */
-(() => {
-  const bar = document.querySelector(".topbar"), cue = document.getElementById("cue");
-  if (!bar || !cue) return;
-  let tick = false;
-  const set = () => { tick = false; cue.style.setProperty("--lift", Math.max(0, bar.offsetHeight - scrollY) + "px"); };
-  const req = () => { if (!tick) { tick = true; requestAnimationFrame(set); } };
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); set();
-})();
-</script>
 </body>
 </html>
